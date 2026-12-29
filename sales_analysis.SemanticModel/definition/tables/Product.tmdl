@@ -1,0 +1,29 @@
+table Product
+	lineageTag: c2cfaf40-1b1e-4976-9410-c4943003154f
+
+	column ProductID
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 3cc164ff-bc0c-46f2-94cf-3abf1dea7d74
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column Product
+		dataType: string
+		lineageTag: 2ccd70f4-eaca-460b-9b49-7f4b2a2371e7
+		summarizeBy: none
+		sourceColumn: Product
+
+	partition Product = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public",Item="dim_product"]}[Data],
+					Selected = Table.SelectColumns(Data, {"product_id", "product_name"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"product_id", Int64.Type}, {"product_name", type text}}),
+					Renamed = Table.RenameColumns(Typed, {{"product_id", "ProductID"}, {"product_name", "Product"}})
+				in
+					Renamed
+

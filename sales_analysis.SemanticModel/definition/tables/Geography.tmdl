@@ -1,0 +1,45 @@
+table Geography
+	lineageTag: 8307f28a-795b-4de6-b992-6a607cdf2b60
+
+	column RegionID
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 640ffa47-6c40-4444-a741-3d2f3ab7223f
+		summarizeBy: none
+		sourceColumn: RegionID
+
+	column City
+		dataType: string
+		lineageTag: 77f38dca-7b62-4f1c-9c48-7b62b9ba776a
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 6a4b372b-d4cf-4bff-9ea6-3753d049a822
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+	column Region
+		dataType: string
+		lineageTag: af0c1d13-6028-4ea3-93da-4cd7afcab589
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Geography = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public",Item="dim_region"]}[Data],
+					Selected = Table.SelectColumns(Data, {"region_id", "city", "state", "region"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"region_id", Int64.Type}, {"city", type text}, {"state", type text}, {"region", type text}}),
+					Renamed = Table.RenameColumns(Typed, {{"region_id", "RegionID"}, {"city", "City"}, {"state", "State"}, {"region", "Region"}})
+				in
+					Renamed
+
+	annotation PBI_ResultType = Exception
+

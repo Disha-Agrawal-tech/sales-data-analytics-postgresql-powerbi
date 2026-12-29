@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+
+# Power BI local cache and user settings
+**/.pbi/
+
+# Third-party dataset (download link in README)
+data/
+
+# Unrelated earlier experiment
+NovaMart-Sales-Analytics/
+
+# Personal study notes, kept locally
+Documentation/Project_Learning_Guide.docx

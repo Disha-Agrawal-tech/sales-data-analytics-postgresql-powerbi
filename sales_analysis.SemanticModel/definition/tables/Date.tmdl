@@ -1,0 +1,59 @@
+table Date
+	lineageTag: c7bed2a5-c45d-4d1d-9bdf-83ef707feb3c
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: 07a9ac63-aed7-4cc7-882f-9a1c8f6bda22
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: bd16120c-105a-4f7a-9984-815c5b767cc5
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		lineageTag: d5f2418d-9792-4a7e-b1e6-fde5bf5a1399
+		summarizeBy: none
+		sourceColumn: [MonthNo]
+
+	column Month
+		dataType: string
+		lineageTag: ceff507b-69db-468e-b722-8bc2675bacdd
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+	column YearMonthNo
+		dataType: int64
+		isHidden
+		lineageTag: 79ebab27-45e8-4b9b-85be-ff30d475ef28
+		summarizeBy: none
+		sourceColumn: [YearMonthNo]
+
+	column YearMonth
+		dataType: string
+		lineageTag: 8314a621-875c-4e07-a6fa-83db9770dc45
+		summarizeBy: none
+		sourceColumn: [YearMonth]
+		sortByColumn: YearMonthNo
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(YEAR(MIN(Sales[OrderDate])), 1, 1), DATE(YEAR(MAX(Sales[OrderDate])), 12, 31)),
+				    "Year", YEAR([Date]),
+				    "MonthNo", MONTH([Date]),
+				    "Month", FORMAT([Date], "MMM"),
+				    "YearMonthNo", YEAR([Date]) * 100 + MONTH([Date]),
+				    "YearMonth", FORMAT([Date], "MMM yy")
+				)
+

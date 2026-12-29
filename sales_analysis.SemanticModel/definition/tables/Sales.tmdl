@@ -1,0 +1,91 @@
+table Sales
+	lineageTag: 33e59a64-1982-4c21-83a8-48b94c03d09d
+
+	column LineID
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: aeb8335d-e7d3-4830-82c3-191f11e0f0ee
+		summarizeBy: none
+		sourceColumn: LineID
+
+	column OrderID
+		dataType: string
+		lineageTag: b105761e-3175-4347-872b-938f22cd505c
+		summarizeBy: none
+		sourceColumn: OrderID
+
+	column OrderDate
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: d9a15b0b-998e-440e-9210-fcba8235fea9
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Channel
+		dataType: string
+		lineageTag: e823e3b6-ff3c-4504-ae13-fe3db186b161
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		lineageTag: 81a63035-d7d2-4e82-a571-a5b6c171e6f6
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column ProductID
+		dataType: int64
+		isHidden
+		lineageTag: fb883fc4-a573-4349-9325-cad56afb161e
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column RegionID
+		dataType: int64
+		isHidden
+		lineageTag: d480c223-433a-4f45-8f19-ebdf5edfc146
+		summarizeBy: none
+		sourceColumn: RegionID
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4070e35a-ce62-4ffa-8e93-f713631d9eab
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 298647ce-1913-4252-934d-3aa056591c8d
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column UnitCost
+		dataType: double
+		lineageTag: 88835a5d-08be-417b-af7d-18e7620a920a
+		summarizeBy: none
+		sourceColumn: UnitCost
+
+	column LineTotal
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: ca8c6a03-6195-4da1-b3a9-674a7428f71d
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public",Item="fact_sales"]}[Data],
+					Selected = Table.SelectColumns(Data, {"line_id", "order_id", "order_date", "channel", "customer_id", "product_id", "region_id", "order_quantity", "unit_price", "unit_cost", "line_total"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"line_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"channel", type text}, {"customer_id", Int64.Type}, {"product_id", Int64.Type}, {"region_id", Int64.Type}, {"order_quantity", Int64.Type}, {"unit_price", type number}, {"unit_cost", type number}, {"line_total", type number}}),
+					Renamed = Table.RenameColumns(Typed, {{"line_id", "LineID"}, {"order_id", "OrderID"}, {"order_date", "OrderDate"}, {"channel", "Channel"}, {"customer_id", "CustomerID"}, {"product_id", "ProductID"}, {"region_id", "RegionID"}, {"order_quantity", "Quantity"}, {"unit_price", "UnitPrice"}, {"unit_cost", "UnitCost"}, {"line_total", "LineTotal"}})
+				in
+					Renamed
+

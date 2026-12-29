@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 823.55551394408974,
+            "y": 204.38439824918549
+          },
+          "nodeIndex": "Metrics",
+          "nodeLineageTag": "e2312e0b-07db-42f6-96d9-fa68334f9775",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 589.55551394408974,
+            "y": -1.9874349185774918
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "360c6adf-4718-46e8-9920-e1ac6c302690",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 434.768796498371
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "c7bed2a5-c45d-4d1d-9bdf-83ef707feb3c",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 62.223165353957711,
+            "y": -50
+          },
+          "nodeIndex": "Geography",
+          "nodeLineageTag": "8307f28a-795b-4de6-b992-6a607cdf2b60",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 560.24658717083571,
+            "y": 526.34657826699254
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "c2cfaf40-1b1e-4976-9410-c4943003154f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.17328322702616,
+            "y": 176.17244642707954
+          },
+          "nodeIndex": "Sales",
+          "nodeLineageTag": "33e59a64-1982-4c21-83a8-48b94c03d09d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

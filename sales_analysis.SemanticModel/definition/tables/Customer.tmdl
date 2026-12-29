@@ -1,0 +1,29 @@
+table Customer
+	lineageTag: 360c6adf-4718-46e8-9920-e1ac6c302690
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 2e1febb9-3c12-4b52-a838-dc831765c897
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column Customer
+		dataType: string
+		lineageTag: ca7e112f-e6ee-4e59-910b-c9d0962862ee
+		summarizeBy: none
+		sourceColumn: Customer
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database(Server, Database),
+					Data = Source{[Schema="public",Item="dim_customer"]}[Data],
+					Selected = Table.SelectColumns(Data, {"customer_id", "customer_name"}),
+					Typed = Table.TransformColumnTypes(Selected, {{"customer_id", Int64.Type}, {"customer_name", type text}}),
+					Renamed = Table.RenameColumns(Typed, {{"customer_id", "CustomerID"}, {"customer_name", "Customer"}})
+				in
+					Renamed
+

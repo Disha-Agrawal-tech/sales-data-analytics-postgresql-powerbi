@@ -1,0 +1,70 @@
+table Metrics
+	lineageTag: e2312e0b-07db-42f6-96d9-fa68334f9775
+
+	measure 'Revenue (M)' = DIVIDE([Total Revenue], 1000000)
+		formatString: \$#,0.0\M
+		lineageTag: 796cdb48-1f9e-444c-b0ad-8aee4c05dcc0
+
+	measure 'Profit (M)' = DIVIDE([Total Profit], 1000000)
+		formatString: \$#,0.0\M
+		lineageTag: e0628b4b-3925-4175-89a8-be9ed059c8b6
+
+	measure 'Total Revenue' = SUM(Sales[LineTotal])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 8f116284-1acd-427b-94fa-6d7c3be9ce28
+
+	measure 'Total Cost' = SUMX(Sales, Sales[Quantity] * Sales[UnitCost])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: d5ae5ad9-3b36-4dba-ba27-e9d2c9d8bddb
+
+	measure 'Total Profit' = [Total Revenue] - [Total Cost]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 4c57cd9a-eb0a-4558-aeec-1eb64b659061
+
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Revenue])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b495d436-a5e1-430d-a519-814614be5769
+
+	measure 'Total Orders' = DISTINCTCOUNT(Sales[OrderID])
+		formatString: #,0
+		lineageTag: 559a5269-ee9e-420f-b3a2-92d389d01c23
+
+	measure 'Total Quantity' = SUM(Sales[Quantity])
+		formatString: #,0
+		lineageTag: 749753e4-45fa-4d9e-899a-cdadb151afc5
+
+	measure 'Avg Order Value' = DIVIDE([Total Revenue], [Total Orders])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 645b737f-b812-4448-b4b1-55eb1fd7fdfb
+
+	measure 'Active Customers' = DISTINCTCOUNT(Sales[CustomerID])
+		formatString: #,0
+		lineageTag: 1cac4f5c-232a-49be-ad99-e3b3d95d6574
+
+	measure 'Revenue per Customer' = DIVIDE([Total Revenue], [Active Customers])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cfcca055-0470-43cd-9bcd-025eed03e392
+
+	measure 'Revenue PY' = VAR LastSale = CALCULATE(MAX(Sales[OrderDate]), REMOVEFILTERS()) RETURN CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(FILTER(VALUES('Date'[Date]), 'Date'[Date] <= LastSale)))
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 51e6c380-77c0-410f-98b2-1125c737dc9a
+
+	measure 'Revenue YoY %' = DIVIDE([Total Revenue] - [Revenue PY], [Revenue PY])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 033d49d6-6266-4d47-813e-9dd973d79896
+
+	measure 'Revenue Share %' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED()))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4c034f98-c041-45b7-a8f8-b5d6d2768282
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: a72bfe7a-515e-41e1-aea0-445cbbe6645f
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition Metrics = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
+
